@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="mint" data-shape="squircle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Аура — домашний экран нового поколения</title>
+  <meta name="description" content="Аура — концепт лаунчера: живые виджеты, умный поиск, режим фокуса и полная приватность. Без рекламы и слежки.">
+  <meta name="theme-color" content="#05060b">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Аура">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-motion="on">
+  <noscript>
+    <p style="position:fixed;inset:0;display:grid;place-items:center;background:#05060b;color:#f4f6fb;font:600 16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;z-index:999">
+      Для интерактивного прототипа Ауры нужен JavaScript.
+    </p>
+  </noscript>
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb--a"></span>
+    <span class="orb orb--b"></span>
+    <span class="orb orb--c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <main class="stage">
+    <aside class="stage-intro">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.4c.55 4.6 2.9 7.05 7.6 7.6-4.7.55-7.05 3-7.6 7.6-.55-4.6-2.9-7.05-7.6-7.6 4.7-.55 7.05-3 7.6-7.6Z" fill="currentColor"/><circle cx="18.4" cy="17.6" r="2.5" fill="currentColor" opacity=".55"/></svg>
+        </span>
+        <span class="brand__name">Аура</span>
+      </div>
+      <p class="eyebrow">Домашний экран · концепт 2026</p>
+      <h1>Экран, который<br>бережёт ваше<br><span class="grad">время.</span></h1>
+      <p class="lede">Живые виджеты, поиск по всему, режим фокуса и оформление, которое подстраивается под вас. Ни рекламы, ни трекеров — только вы и ваш день.</p>
+      <div class="chips">
+        <span class="chip"><i class="dot dot--mint"></i>Без рекламы</span>
+        <span class="chip"><i class="dot dot--sky"></i>Локально</span>
+        <span class="chip"><i class="dot dot--violet"></i>120 Гц</span>
+      </div>
+      <p class="stage-foot">Интерактивный прототип. Все данные демонстрационные.</p>
+    </aside>
+
+    <div class="device" id="device">
+      <div class="device__screen on-wall" id="screen">
+        <div class="wallpaper" id="wallpaper" data-wall="aurora"></div>
+        <div class="wall-scrim" aria-hidden="true"></div>
+
+        <div class="statusbar" id="statusbar">
+          <div class="statusbar__time" data-clock-time>09:41</div>
+          <div class="statusbar__icons">
+            <span class="sb-icon" id="sbDnd" hidden></span>
+            <span class="sb-icon" title="Wi-Fi"></span>
+            <span class="sb-icon sb-icon--cell" title="Сеть"></span>
+            <span class="sb-battery"><span class="sb-battery__fill" id="batteryFill"></span><span class="sb-battery__cap"></span></span>
+            <span class="sb-battery__pct" id="batteryPct">86</span>
+          </div>
+        </div>
+
+        <div class="pages" id="pages">
+          <section class="page page--home" data-page="0" aria-label="Главный экран">
+            <div class="page-scroll" id="homeScroll"></div>
+          </section>
+          <section class="page page--feed" data-page="1" aria-label="Лента дня">
+            <div class="page-scroll" id="feedScroll"></div>
+          </section>
+        </div>
+
+        <div class="bottom-stack" id="bottomStack">
+          <div class="dots" id="dots" role="tablist" aria-label="Страницы"></div>
+          <button class="search-pill" id="searchPill" type="button" aria-label="Открыть поиск">
+            <span class="search-pill__icon" aria-hidden="true"></span>
+            <span class="search-pill__label">Поиск приложений, контактов и действий</span>
+            <kbd class="search-pill__kbd">/</kbd>
+          </button>
+          <nav class="dock" id="dock" aria-label="Док"></nav>
+        </div>
+
+        <button class="drawer-handle" id="drawerHandle" type="button" aria-label="Все приложения">
+          <span class="drawer-handle__arrow" aria-hidden="true"></span>
+        </button>
+
+        <div class="island" aria-hidden="true"><span class="island__lens"></span></div>
+        <div class="home-indicator" aria-hidden="true"></div>
+
+        <div class="overlay-root" id="overlayRoot"></div>
+        <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="stage-tips">
+      <h2 class="stage-tips__title">Управление</h2>
+      <ul class="keys">
+        <li><kbd>↑</kbd><span>Свайп от дока — все приложения</span></li>
+        <li><kbd>↓</kbd><span>Свайп от верха — шторка</span></li>
+        <li><kbd>←</kbd><kbd>→</kbd><span>Страницы: дом и лента</span></li>
+        <li><kbd>/</kbd><span>Поиск по всему</span></li>
+        <li><kbd>⌥</kbd><span>Долгое нажатие — изменить экран</span></li>
+      </ul>
+      <p class="stage-tips__note">Мышь тоже работает: тяните, нажимайте, удерживайте.</p>
+      <div class="stage-actions">
+        <button class="ghost-btn" data-cmd="settings" type="button">Настройки</button>
+        <button class="ghost-btn" data-cmd="focus" type="button">Фокус</button>
+        <button class="ghost-btn" data-cmd="theme" type="button">Тема</button>
+      </div>
+      <p class="stage-tips__legal">Сделано как независимый концепт. Не связано с Microsoft.</p>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
