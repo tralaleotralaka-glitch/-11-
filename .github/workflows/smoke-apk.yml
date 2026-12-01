@@ -1,6 +1,9 @@
 name: Smoke test Aura APK
 
 on:
+  push:
+    paths:
+      - '.github/workflows/smoke-apk.yml'
   workflow_dispatch:
 
 permissions:
