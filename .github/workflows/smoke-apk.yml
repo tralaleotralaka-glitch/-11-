@@ -40,60 +40,16 @@ jobs:
       - name: Launch on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 33
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_5
+          emulator-boot-timeout: 600
           disable-animations: true
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
             -camera-back none -camera-front none
-          script: |
-            {
-              echo "date: $(date -u +%FT%TZ)"
-
-              # Keep the emulator display awake and unlock it.
-              adb shell svc power stayon true
-              adb shell settings put system screen_off_timeout 2147483647
-              adb shell settings put secure immersive_mode_confirmations confirmed
-              adb shell input keyevent KEYCODE_WAKEUP
-              adb shell wm dismiss-keyguard
-              sleep 2
-
-              echo "== install =="
-              adb install -r apk/AuraLauncher-1.0.0.apk
-              echo "install_exit=$?"
-
-              adb shell am force-stop app.aura.launcher
-              adb shell am start -W -n app.aura.launcher/.MainActivity
-              echo "start_exit=$?"
-              sleep 10
-
-              echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
-              adb exec-out screencap -p > screenshot-intro.png
-              echo "screencap_intro_exit=$? size=$(wc -c < screenshot-intro.png)"
-
-              # Tap the onboarding CTA ("Попробовать") in the middle of the screen.
-              adb shell input tap 540 1520
-              echo "tap_exit=$?"
-              sleep 5
-
-              echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
-              adb exec-out screencap -p > screenshot.png
-              echo "screencap_home_exit=$? size=$(wc -c < screenshot.png)"
-
-              adb shell uiautomator dump /sdcard/window.xml > /dev/null 2>&1 || true
-              adb shell cat /sdcard/window.xml > window.xml 2>/dev/null || true
-              echo "visible_text: $(sed -e 's/></>\n</g' window.xml 2>/dev/null | grep -o 'text="[^"]*"' | sort -u | tr '\n' ' ')"
-
-              echo "pid: $(adb shell pidof app.aura.launcher)"
-              echo
-              echo "--- runtime / webview errors ---"
-              adb logcat -d -s AndroidRuntime:E chromium:E ActivityTaskManager:I | tail -100
-            } 2>&1 | tee smoke-report.txt
-
-            # Keep the step green so evidence is published; a separate step verifies.
-            exit 0
+          script: bash "$GITHUB_WORKSPACE/scripts/smoke-apk.sh"
 
 
       - name: Verify the app is alive

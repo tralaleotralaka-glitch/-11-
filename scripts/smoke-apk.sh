@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Emulator smoke test for the published APK. Run inside GitHub Actions.
+# Always exits 0: the workflow publishes the evidence, then verifies it.
+set +e
+
+ROOT="${GITHUB_WORKSPACE:-$(pwd)}"
+cd "$ROOT" || exit 0
+APK="$ROOT/apk/AuraLauncher-1.0.0.apk"
+
+run() {
+  echo "\$ $*"
+  "$@"
+  echo "exit=$?"
+}
+
+main() {
+  echo "date: $(date -u +%FT%TZ)"
+  echo "pwd: $(pwd)"
+  echo "apk: $(ls -lh "$APK" 2>&1)"
+
+  # Keep the display awake, unlock it, and suppress Android's immersive hint.
+  run adb shell svc power stayon true
+  run adb shell settings put system screen_off_timeout 2147483647
+  run adb shell settings put secure immersive_mode_confirmations confirmed
+  run adb shell input keyevent KEYCODE_WAKEUP
+  run adb shell wm dismiss-keyguard
+  sleep 3
+
+  run adb install -r "$APK"
+  run adb shell am force-stop app.aura.launcher
+  run adb shell am start -W -n app.aura.launcher/.MainActivity
+  sleep 12
+
+  echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
+  adb exec-out screencap -p > "$ROOT/screenshot-intro.png"
+  echo "screencap_intro=$? size=$(wc -c < "$ROOT/screenshot-intro.png" 2>/dev/null)"
+
+  # The onboarding CTA is around 63% of the screen height.
+  run adb shell input tap 540 1520
+  sleep 5
+
+  echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
+  adb exec-out screencap -p > "$ROOT/screenshot.png"
+  echo "screencap_home=$? size=$(wc -c < "$ROOT/screenshot.png" 2>/dev/null)"
+
+  echo "pid: $(adb shell pidof app.aura.launcher)"
+  echo
+  echo "--- runtime / webview errors ---"
+  adb logcat -d -s AndroidRuntime:E chromium:E ActivityTaskManager:I | tail -100
+}
+
+main 2>&1 | tee "$ROOT/smoke-report.txt"
+exit 0
