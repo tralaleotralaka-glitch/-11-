@@ -1,6 +1,7 @@
-date: 2026-12-01T09:12:26Z
+date: 2026-12-01T09:18:22Z
 pwd: /home/runner/work/-11-/-11-
-apk: -rw-r--r-- 1 runner runner 2.2M Dec  1 09:10 /home/runner/work/-11-/-11-/apk/Win11Launcher-1.0.0.apk
+apk: -rw-r--r-- 1 runner runner 2.2M Dec  1 09:16 /home/runner/work/-11-/-11-/apk/Win11Launcher-1.0.0.apk
+sha256: 75ff3aa965ed4986b8bc9e83ae46441e12f25b9c1df0ef08a8117e8ae4f90d0e  /home/runner/work/-11-/-11-/apk/Win11Launcher-1.0.0.apk
 $ adb shell svc power stayon true
 exit=0
 $ adb shell settings put system screen_off_timeout 2147483647
@@ -11,59 +12,58 @@ $ adb shell input keyevent KEYCODE_WAKEUP
 exit=0
 $ adb shell wm dismiss-keyguard
 exit=0
-$ adb install -r /home/runner/work/-11-/-11-/apk/Win11Launcher-1.0.0.apk
+$ adb install /home/runner/work/-11-/-11-/apk/Win11Launcher-1.0.0.apk
 Performing Streamed Install
 Success
-exit=0
-$ adb shell am force-stop app.win11.launcher
 exit=0
 $ adb shell am start -W -n app.win11.launcher/.MainActivity
 Starting: Intent { cmp=app.win11.launcher/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: app.win11.launcher/.MainActivity
-TotalTime: 2693
-WaitTime: 2717
+TotalTime: 1953
+WaitTime: 1995
 Complete
 exit=0
-focus_before:   mCurrentFocus=Window{25272fc u0 app.win11.launcher/app.win11.launcher.MainActivity}   mFocusedApp=ActivityRecord{211a8d7 u0 app.win11.launcher/.MainActivity} t9} 
-screencap_intro=0 size=369163
-$ adb shell input keyevent 66
+focus_before:   mCurrentFocus=Window{de586b7 u0 app.win11.launcher/app.win11.launcher.MainActivity}   mFocusedApp=ActivityRecord{331920f u0 app.win11.launcher/.MainActivity} t9} 
+screencap_intro=0 size=851462
+$ adb shell input tap 540 1435
 exit=0
-focus_after:   mCurrentFocus=Window{25272fc u0 app.win11.launcher/app.win11.launcher.MainActivity}   mFocusedApp=ActivityRecord{211a8d7 u0 app.win11.launcher/.MainActivity} t9} 
-screencap_home=0 size=824141
-pid: 3520
+focus_after:   mCurrentFocus=Window{de586b7 u0 app.win11.launcher/app.win11.launcher.MainActivity}   mFocusedApp=ActivityRecord{331920f u0 app.win11.launcher/.MainActivity} t9} 
+screencap_home=0 size=2087136
+pid: 3432
+$ adb shell input tap 75 2254
+exit=0
+screencap_extra=0 size=736867
+pid_extra: 3432
 
 --- runtime / webview errors ---
 --------- beginning of system
-12-01 09:12:09.221   481   502 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
-12-01 09:12:09.372   481   481 I ActivityTaskManager: Loaded persisted task ids for user 0
-12-01 09:12:09.441   481   481 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
-12-01 09:12:09.449   481   481 I ActivityTaskManager: Config changes=8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
-12-01 09:12:16.501   481   481 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 ?fontWeightAdjustment}
-12-01 09:12:16.743   481   481 I ActivityTaskManager: Config changes=10000000 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
-12-01 09:12:17.542   481   481 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.setupwizard/.SetupWizardActivity (has extras)} from uid 0
-12-01 09:12:17.866   481  1066 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} from uid 0
-12-01 09:12:18.718   481   833 I ActivityTaskManager: Config changes=20000400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h827dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
-12-01 09:12:18.805   481   833 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.24 fontWeightAdjustment=0}
-12-01 09:12:19.890   481   498 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.38 fontWeightAdjustment=0}
-12-01 09:12:20.850   481   502 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0}
-12-01 09:12:22.211   481   502 I ActivityTaskManager: Loading recents for user 0 into memory.
+12-01 09:18:07.119   483   503 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
+12-01 09:18:07.224   483   483 I ActivityTaskManager: Loaded persisted task ids for user 0
+12-01 09:18:07.281   483   483 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
+12-01 09:18:07.283   483   483 I ActivityTaskManager: Config changes=8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
+12-01 09:18:13.271   483   483 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 ?fontWeightAdjustment}
+12-01 09:18:13.484   483   483 I ActivityTaskManager: Config changes=10000000 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+12-01 09:18:14.218   483   483 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.setupwizard/.SetupWizardActivity (has extras)} from uid 0
+12-01 09:18:14.489   483   831 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} from uid 0
+12-01 09:18:15.268   483   700 I ActivityTaskManager: Config changes=20000400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h827dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
+12-01 09:18:15.365   483  1032 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.24 fontWeightAdjustment=0}
+12-01 09:18:16.237   483   856 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.38 fontWeightAdjustment=0}
+12-01 09:18:16.538   483   503 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0}
+12-01 09:18:17.151   483   503 I ActivityTaskManager: Loading recents for user 0 into memory.
+12-01 09:18:17.401   483   825 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.sdksetup/.DefaultActivity (has extras)} from uid 0
+12-01 09:18:18.527   483  1779 I ActivityTaskManager: START u0 {act=com.google.android.apps.tips.action.COVERSHEET flg=0x14000000 pkg=com.google.android.apps.tips} from uid 10157
+12-01 09:18:18.981   483   500 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
 --------- beginning of main
-12-01 09:12:22.251   481   502 I ActivityTaskManager: Displayed com.android.settings/.FallbackHome: +274ms
-12-01 09:12:22.396   481  1061 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.sdksetup/.DefaultActivity (has extras)} from uid 0
-12-01 09:12:23.913   481  1067 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
-12-01 09:12:24.890   481   502 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity: +880ms
-12-01 09:12:25.439   481  1067 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 09:12:25.439   481  1067 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 09:12:26.133   481   675 I ActivityTaskManager: START u0 {act=com.google.android.apps.tips.action.COVERSHEET flg=0x14000000 pkg=com.google.android.apps.tips} from uid 10157
-12-01 09:12:32.090   481   502 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0}
-12-01 09:12:32.135   481   502 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 09:12:32.530   481   502 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 09:12:32.924   481   505 I ActivityTaskManager: Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.117 fontWeightAdjustment=0}
-12-01 09:12:32.925   481   505 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.117 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 09:12:40.212   481  2450 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.win11.launcher/.MainActivity} from uid 2000
-12-01 09:12:42.268  3520  3592 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-01 09:12:42.272  3520  3592 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.win11.launcher/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-01 09:12:42.272  3520  3592 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-01 09:12:42.938   481   502 I ActivityTaskManager: Displayed app.win11.launcher/.MainActivity: +2s693ms
+12-01 09:18:21.454   483   503 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity: +1s951ms
+12-01 09:18:25.279   483   503 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.73 fontWeightAdjustment=0}
+12-01 09:18:25.795   483   503 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.73 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 09:18:25.852   483   506 I ActivityTaskManager: Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.118 fontWeightAdjustment=0}
+12-01 09:18:30.870   483  1806 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.118 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 09:18:30.870   483  1806 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.118 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 09:18:32.491   483  2122 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.win11.launcher/.MainActivity} from uid 2000
+12-01 09:18:33.908  3432  3508 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.win11.launcher/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-01 09:18:33.908  3432  3508 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-01 09:18:33.916  3432  3522 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-01 09:18:34.545   483   503 I ActivityTaskManager: Displayed app.win11.launcher/.MainActivity: +1s953ms
