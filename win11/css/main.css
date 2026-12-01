@@ -2768,9 +2768,7 @@ input, textarea, select { user-select: text; }
 
 :root[data-native="1"] .wall__bloom::before,
 :root[data-native="1"] .wall__bloom::after {
-  filter: none;
-  mix-blend-mode: normal;
-  opacity: .42;
+  display: none;
 }
 
 :root[data-native="1"] .wall__grain {
@@ -2780,4 +2778,13 @@ input, textarea, select { user-select: text; }
 :root[data-native="1"] * {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+/* With no backdrop blur, flyout panels need a solid Mica fill. */
+:root[data-native="1"] .layer__panel {
+  background: var(--window-bg-solid);
+}
+
+:root[data-native="1"] .layer--taskview .layer__panel {
+  background: transparent;
 }
