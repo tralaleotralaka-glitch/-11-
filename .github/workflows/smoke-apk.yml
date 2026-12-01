@@ -49,35 +49,47 @@ jobs:
             -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
             -camera-back none -camera-front none
           script: |
-            LOG=smoke-script.log
             {
               echo "date: $(date -u +%FT%TZ)"
+
+              # Keep the emulator display awake and unlock it.
+              adb shell svc power stayon true
+              adb shell settings put system screen_off_timeout 2147483647
+              adb shell settings put secure immersive_mode_confirmations confirmed
+              adb shell input keyevent KEYCODE_WAKEUP
+              adb shell wm dismiss-keyguard
+              sleep 2
+
               echo "== install =="
               adb install -r apk/AuraLauncher-1.0.0.apk
               echo "install_exit=$?"
 
-              adb shell settings put secure immersive_mode_confirmations confirmed
-              echo "settings_exit=$?"
-
-              adb shell am start -n app.aura.launcher/.MainActivity
+              adb shell am force-stop app.aura.launcher
+              adb shell am start -W -n app.aura.launcher/.MainActivity
               echo "start_exit=$?"
-              sleep 12
+              sleep 10
 
+              echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
               adb exec-out screencap -p > screenshot-intro.png
-              echo "screencap_intro_exit=$?"
+              echo "screencap_intro_exit=$? size=$(wc -c < screenshot-intro.png)"
 
+              # Tap the onboarding CTA ("Попробовать") in the middle of the screen.
               adb shell input tap 540 1520
               echo "tap_exit=$?"
-              sleep 6
+              sleep 5
 
+              echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
               adb exec-out screencap -p > screenshot.png
-              echo "screencap_home_exit=$?"
+              echo "screencap_home_exit=$? size=$(wc -c < screenshot.png)"
+
+              adb shell uiautomator dump /sdcard/window.xml > /dev/null 2>&1 || true
+              adb shell cat /sdcard/window.xml > window.xml 2>/dev/null || true
+              echo "visible_text: $(sed -e 's/></>\n</g' window.xml 2>/dev/null | grep -o 'text="[^"]*"' | sort -u | tr '\n' ' ')"
 
               echo "pid: $(adb shell pidof app.aura.launcher)"
-              echo "focus: $(adb shell dumpsys window | grep mCurrentFocus | head -1)"
               echo
-              echo "--- webview / runtime errors ---"
-              adb logcat -d -s chromium:E AndroidRuntime:E | tail -80
+              echo "--- runtime / webview errors ---"
+              adb logcat -d -s AndroidRuntime:E chromium:E ActivityTaskManager:I | tail -100
             } 2>&1 | tee smoke-report.txt
 
             # Keep the step green so evidence is published; a separate step verifies.
