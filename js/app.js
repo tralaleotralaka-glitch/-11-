@@ -544,7 +544,8 @@ function boot() {
     }
   }
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+  const nativeShell = document.documentElement.dataset.native === '1';
+  if (!nativeShell && 'serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     });

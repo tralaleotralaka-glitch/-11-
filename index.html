@@ -2,6 +2,13 @@
 <html lang="ru" data-theme="dark" data-accent="mint" data-shape="squircle">
 <head>
   <meta charset="utf-8">
+  <script>
+    try {
+      if (new URLSearchParams(location.search).has('native')) {
+        document.documentElement.dataset.native = '1';
+      }
+    } catch (error) { /* no-op */ }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Аура — домашний экран нового поколения</title>
   <meta name="description" content="Аура — концепт лаунчера: живые виджеты, умный поиск, режим фокуса и полная приватность. Без рекламы и слежки.">

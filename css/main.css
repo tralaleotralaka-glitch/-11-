@@ -2708,3 +2708,38 @@ body[data-motion="off"] *::after {
   :root { --icon-size: 54px; }
   .smart-card__time { display: none; }
 }
+
+
+/* --------------------------------------------------------------------------
+   Native shell (Android APK)
+   The WebView loads the same concept with ?native=1: no marketing column,
+   no device frame, edge-to-edge canvas.
+   -------------------------------------------------------------------------- */
+
+:root[data-native="1"] .backdrop { display: none; }
+:root[data-native="1"] .stage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+:root[data-native="1"] .stage-intro,
+:root[data-native="1"] .stage-tips { display: none; }
+:root[data-native="1"] .device {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: #05060c;
+  box-shadow: none;
+  animation: none;
+}
+:root[data-native="1"] .device::after { display: none; }
+:root[data-native="1"] .device__screen { border-radius: 0; }
+:root[data-native="1"] .home-indicator {
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}

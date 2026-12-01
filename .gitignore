@@ -2,3 +2,13 @@ node_modules/
 shots/
 *.log
 .DS_Store
+
+# Android build artifacts (AuraLauncher.apk at the repo root is intentional)
+android/app/src/main/assets/www/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+dist/

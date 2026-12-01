@@ -31,6 +31,25 @@ npm run dev
 
 `npm start` — тот же сервер. Сборка не нужна: это обычные ES-модули, CSS и статические ассеты.
 
+### APK для Android
+
+APK собирается в GitHub Actions (`.github/workflows/aura-apk.yml`) и публикуется в релизе `aura-launcher-1.0.0`. Готовый файл также лежит в корне ветки: `AuraLauncher.apk`.
+
+- Android 7.0+ (minSdk 24), портрет, full-screen WebView.
+- Приложение можно установить как обычное и при желании назначить Аурой домашним экраном.
+- В APK тот же веб-концепт: локальные ассеты, без сетевых запросов; демо-запуск приложений остаётся демо.
+- Для нативной оболочки страница открывается как `index.html?native=1`: без витрины и рамки телефона, на весь экран.
+
+Локальная сборка (нужны JDK 17 и Android SDK 34):
+
+```bash
+bash scripts/pack-assets.sh
+cd android
+gradle wrapper --gradle-version 8.9 --distribution-type bin
+./gradlew assembleDebug
+# android/app/build/outputs/apk/debug/app-debug.apk
+```
+
 ### Проверки
 
 ```bash
@@ -75,8 +94,10 @@ js/store.js                localStorage и значения по умолчан�
 js/data.js                 демо-данные: приложения, погода, встречи, новости
 js/icons.js                набор линейных иконок
 assets/                    шрифты, обоины, иконки PWA
+android/                   нативная WebView-оболочка и Gradle-проект
+.github/workflows/         сборка APK и публикация релиза
 sw.js                      офлайн-кэш оболочки
-scripts/                   smoke-тест и проверка CSS
+scripts/                   smoke-тест, проверка CSS, упаковка ассетов
 ```
 
 ## Приватность и данные
