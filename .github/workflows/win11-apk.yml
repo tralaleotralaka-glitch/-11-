@@ -70,8 +70,8 @@ jobs:
         working-directory: android
         run: |
           set -o pipefail
-          gradle wrapper --gradle-version 8.9 --distribution-type bin --no-daemon
-          ./gradlew :win11:assembleDebug --no-daemon --stacktrace 2>&1 | tee build-output.log
+          gradle --version 2>&1 | tee build-output.log
+          gradle :win11:assembleDebug --no-daemon --stacktrace 2>&1 | tee -a build-output.log
 
       - name: Upload build log
         if: always()
