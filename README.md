@@ -33,12 +33,22 @@ npm run dev
 
 ### APK для Android
 
+**Скачать:** [AuraLauncher-1.0.0.apk](https://github.com/tralaleotralaka-glitch/-11-/releases/download/aura-launcher-1.0.0/AuraLauncher-1.0.0.apk) · 2,6 МБ
+
 APK собирается в GitHub Actions (`.github/workflows/aura-apk.yml`) и публикуется в релизе `aura-launcher-1.0.0`. Готовый файл также лежит в корне ветки: `AuraLauncher.apk`.
 
 - Android 7.0+ (minSdk 24), портрет, full-screen WebView.
 - Приложение можно установить как обычное и при желании назначить Аурой домашним экраном.
 - В APK тот же веб-концепт: локальные ассеты, без сетевых запросов; демо-запуск приложений остаётся демо.
 - Для нативной оболочки страница открывается как `index.html?native=1`: без витрины и рамки телефона, на весь экран.
+- Это debug-сборка, подписанная CI. Для ручной установки подходит; при обновлении поверх предыдущей может понадобиться сначала удалить старую версию.
+
+Сборка проверена на эмуляторе Android 13: установка, холодный запуск, онбординг и главный экран. Лог проверки — [`docs/apk-smoke.txt`](docs/apk-smoke.txt).
+
+<p align="center">
+  <img src="docs/apk-android14.png" width="300" alt="Главный экран Ауры в APK">
+  <img src="docs/apk-android14-intro.png" width="300" alt="Онбординг Ауры в APK">
+</p>
 
 Локальная сборка (нужны JDK 17 и Android SDK 34):
 
@@ -95,9 +105,10 @@ js/data.js                 демо-данные: приложения, пого
 js/icons.js                набор линейных иконок
 assets/                    шрифты, обоины, иконки PWA
 android/                   нативная WebView-оболочка и Gradle-проект
-.github/workflows/         сборка APK и публикация релиза
+.github/workflows/         сборка APK, релиз и emulator smoke-тест
+docs/                      скриншоты и лог проверки APK на эмуляторе
 sw.js                      офлайн-кэш оболочки
-scripts/                   smoke-тест, проверка CSS, упаковка ассетов
+scripts/                   jsdom smoke-тест, проверка CSS, упаковка ассетов, APK smoke-тест
 ```
 
 ## Приватность и данные

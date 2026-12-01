@@ -3,7 +3,8 @@ name: Build Aura APK
 on:
   push:
     branches:
-      - arena/113060e0-11
+      - main
+      - 'arena/**'
     paths:
       - 'android/**'
       - 'index.html'
