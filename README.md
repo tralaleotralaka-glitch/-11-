@@ -164,15 +164,20 @@ APK собирается в GitHub Actions (`.github/workflows/win11-apk.yml`) �
 - Android 7.0+ (minSdk 24), полноэкранный WebView, адаптивная раскладка для телефона и планшета.
 - Приложение можно установить как обычное и при желании назначить домашним экраном.
 - В APK тот же локальный концепт: шрифты, иконки и данные внутри, без сетевых запросов, аккаунтов и трекеров.
-- Это debug-сборка, подписанная CI. Для обновления поверх предыдущей версии иногда нужно сначала удалить старую.
-- Внутри нативная оболочка `android/win11/` открывает `index.html` через `WebViewAssetLoader`, поэтому ES-модули и localStorage работают как в браузере.
+- Это debug-сборка, подписанная CI. Если Android ругается на подпись при обновлении, удалите старую версию.
+- Внутри нативная оболочка `android/win11/` открывает `index.html?native=1` через `WebViewAssetLoader`, поэтому ES-модули и localStorage работают как в браузере. В native-режиме отключены дорогие blur-эффекты и service worker, чтобы WebView стартовал предсказуемо.
+- Каждая сборка автоматически проходит smoke-тест на эмуляторе Android 13: чистая установка, запуск, онбординг, домашний экран и меню «Пуск».
 
-Локальная сборка (нужны JDK 17 и Android SDK 34):
+Размер: **2 294 219 байт**. SHA-256: `9eaa08e587dd688590fd730781ca400497dedb1cf52480513a38af882f87fa3c`.
+
+<img src="docs/win11-apk-android13.png" width="300" alt="Домашний экран Win11 Launcher в APK">
+<img src="docs/win11-apk-android13-start.png" width="300" alt="Меню «Пуск» Win11 Launcher в APK">
+
+Локальная сборка (нужны JDK 17, Android SDK 34 и Gradle 8.9):
 
 ```bash
 bash scripts/pack-win11-assets.sh
 cd android
-gradle wrapper --gradle-version 8.9 --distribution-type bin
-./gradlew :win11:assembleDebug
+gradle :win11:assembleDebug
 # android/win11/build/outputs/apk/debug/win11-debug.apk
 ```
