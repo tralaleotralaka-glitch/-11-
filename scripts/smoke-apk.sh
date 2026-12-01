@@ -35,8 +35,8 @@ main() {
   adb exec-out screencap -p > "$ROOT/screenshot-intro.png"
   echo "screencap_intro=$? size=$(wc -c < "$ROOT/screenshot-intro.png" 2>/dev/null)"
 
-  # The onboarding CTA is around 63% of the screen height.
-  run adb shell input tap 540 1520
+  # The onboarding CTA is around 70% of the 2340px-tall screen.
+  run adb shell input tap 540 1640
   sleep 5
 
   echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"

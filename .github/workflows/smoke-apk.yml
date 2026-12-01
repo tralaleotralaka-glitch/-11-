@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   emulator:
-    name: Install and launch on Android 14
+    name: Install and launch on Android 13
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
