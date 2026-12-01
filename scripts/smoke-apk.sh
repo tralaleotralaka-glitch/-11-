@@ -34,7 +34,7 @@ main() {
   fi
   run adb install "$APK"
   run adb shell am start -W -n "$PACKAGE/.MainActivity"
-  sleep 18
+  sleep "${READY_WAIT:-18}"
 
   echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
   adb exec-out screencap -p > "$ROOT/screenshot-intro.png"
@@ -50,7 +50,7 @@ main() {
     # The Aura onboarding CTA is around 70% of the 2340px-tall screen.
     run adb shell input tap 540 1640
   fi
-  sleep 5
+  sleep "${TAP_SETTLE:-5}"
 
   echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
   adb exec-out screencap -p > "$ROOT/screenshot.png"
@@ -61,7 +61,7 @@ main() {
   if [ -n "${EXTRA_TAP:-}" ]; then
     IFS=, read -r extra_x extra_y <<< "$EXTRA_TAP"
     run adb shell input tap "$extra_x" "$extra_y"
-    sleep 3
+    sleep "${EXTRA_WAIT:-3}"
     adb exec-out screencap -p > "$ROOT/screenshot-extra.png"
     echo "screencap_extra=$? size=$(wc -c < "$ROOT/screenshot-extra.png" 2>/dev/null)"
     echo "pid_extra: $(adb shell pidof "$PACKAGE")"

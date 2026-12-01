@@ -188,6 +188,9 @@ jobs:
           APP_PACKAGE: app.win11.launcher
           INTRO_TAP: 540,1435
           EXTRA_TAP: 75,2254
+          READY_WAIT: 30
+          TAP_SETTLE: 6
+          EXTRA_WAIT: 8
         with:
           api-level: 33
           target: google_apis
