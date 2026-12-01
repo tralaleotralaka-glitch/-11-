@@ -6,7 +6,10 @@ on:
       - main
       - 'arena/**'
     paths:
-      - 'android/**'
+      - 'android/app/**'
+      - 'android/build.gradle'
+      - 'android/settings.gradle'
+      - 'android/gradle.properties'
       - 'index.html'
       - 'css/**'
       - 'js/**'
@@ -69,7 +72,7 @@ jobs:
         run: |
           set -o pipefail
           gradle wrapper --gradle-version 8.9 --distribution-type bin --no-daemon
-          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build-output.log
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build-output.log
 
       - name: Upload build log
         if: always()

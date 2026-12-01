@@ -1,0 +1,157 @@
+name: Build Win11 APK
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'android/win11/**'
+      - 'android/settings.gradle'
+      - 'android/build.gradle'
+      - 'android/gradle.properties'
+      - 'win11/**'
+      - 'scripts/pack-win11-assets.sh'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/win11-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: win11-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Win11 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Test the Win11 web app
+        run: |
+          npm ci
+          npm run check:win11
+          npm run check:win11:css
+          npm run test:win11
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Pack Win11 web assets
+        run: bash scripts/pack-win11-assets.sh
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle wrapper --gradle-version 8.9 --distribution-type bin --no-daemon
+          ./gradlew :win11:assembleDebug --no-daemon --stacktrace 2>&1 | tee build-output.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Win11-build-log
+          path: android/build-output.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp android/win11/build/outputs/apk/debug/win11-debug.apk dist/Win11Launcher-1.0.0.apk
+          ls -lh dist/Win11Launcher-1.0.0.apk
+          sha256sum dist/Win11Launcher-1.0.0.apk | tee dist/Win11Launcher-1.0.0.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Win11Launcher-APK
+          path: |
+            dist/Win11Launcher-1.0.0.apk
+            dist/Win11Launcher-1.0.0.apk.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish / update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=win11-launcher-1.0.0
+          cat > /tmp/win11-notes.md <<'NOTES'
+          **Win11 Launcher 1.0.0 — APK**
+
+          Самостоятельный концепт домашнего экрана в духе Windows 11: Fluent-поверхности, окна, снэп, меню «Пуск», виджеты, Flow-команды, центр уведомлений, быстрые настройки и десять приложений.
+
+          - Android 7.0+ (minSdk 24), полноэкранный WebView
+          - Работает офлайн: все файлы и шрифты внутри APK
+          - Данные и настройки хранятся только в localStorage устройства
+          - Нет аккаунтов, аналитики, трекеров и сетевых запросов
+          - Это концепт, а не эмулятор Windows и не копия Microsoft
+          - Исходники: `win11/`, Android-обёртка: `android/win11/`
+          - Сборка: `.github/workflows/win11-apk.yml`
+          NOTES
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Win11 Launcher — APK 1.0.0" \
+              --notes-file /tmp/win11-notes.md \
+              --prerelease
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Win11 Launcher — APK 1.0.0" \
+              --notes-file /tmp/win11-notes.md \
+              --prerelease
+          fi
+
+          gh release upload "$TAG" dist/Win11Launcher-1.0.0.apk \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
+          echo "### APK: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/Win11Launcher-1.0.0.apk" >> "$GITHUB_STEP_SUMMARY"
+          echo "### SHA-256" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat dist/Win11Launcher-1.0.0.apk.sha256 >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit APK to the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/Win11Launcher-1.0.0.apk Win11Launcher.apk
+          git config user.name "win11-apk-bot"
+          git config user.email "win11-apk-bot@users.noreply.github.com"
+          git add Win11Launcher.apk
+          if git diff --cached --quiet; then
+            echo "APK unchanged"
+            exit 0
+          fi
+          git commit -m "Build Win11 Launcher APK [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -3,11 +3,13 @@ shots/
 *.log
 .DS_Store
 
-# Android build artifacts (AuraLauncher.apk at the repo root is intentional)
+# Android build artifacts (AuraLauncher.apk and Win11Launcher.apk at the root are intentional)
 android/app/src/main/assets/www/
+android/win11/src/main/assets/www/
 android/.gradle/
 android/build/
 android/app/build/
+android/win11/build/
 android/local.properties
 android/.idea/
 *.iml

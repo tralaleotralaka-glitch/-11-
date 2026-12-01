@@ -12,7 +12,8 @@
     "test": "node scripts/smoke.mjs",
     "check:win11": "for f in win11/js/*.js win11/js/apps/*.js win11/sw.js; do node --check \"$f\" || exit 1; done",
     "check:win11:css": "node scripts/css-check.mjs win11/css/main.css",
-    "test:win11": "node win11/scripts/smoke.mjs && node win11/scripts/smoke-mobile.mjs"
+    "test:win11": "node win11/scripts/smoke.mjs && node win11/scripts/smoke-mobile.mjs",
+    "pack:win11": "bash scripts/pack-win11-assets.sh"
   },
   "devDependencies": {
     "css-tree": "^2.3.1",

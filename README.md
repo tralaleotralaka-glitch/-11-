@@ -154,3 +154,25 @@ npm run test:win11
 ```
 
 Структура: `win11/index.html`, `win11/css/main.css`, `win11/js/{app,windows,desktop,taskbar,start,search,panels,store,data,ui,icons}.js`, `win11/js/apps/*`, `win11/sw.js`, `win11/scripts/smoke.mjs`.
+
+### APK для Win11 Launcher
+
+**Скачать:** [Win11Launcher-1.0.0.apk](https://github.com/tralaleotralaka-glitch/-11-/releases/download/win11-launcher-1.0.0/Win11Launcher-1.0.0.apk)
+
+APK собирается в GitHub Actions (`.github/workflows/win11-apk.yml`) и публикуется в релизе `win11-launcher-1.0.0`. Готовый файл также лежит в корне ветки: `Win11Launcher.apk`.
+
+- Android 7.0+ (minSdk 24), полноэкранный WebView, адаптивная раскладка для телефона и планшета.
+- Приложение можно установить как обычное и при желании назначить домашним экраном.
+- В APK тот же локальный концепт: шрифты, иконки и данные внутри, без сетевых запросов, аккаунтов и трекеров.
+- Это debug-сборка, подписанная CI. Для обновления поверх предыдущей версии иногда нужно сначала удалить старую.
+- Внутри нативная оболочка `android/win11/` открывает `index.html` через `WebViewAssetLoader`, поэтому ES-модули и localStorage работают как в браузере.
+
+Локальная сборка (нужны JDK 17 и Android SDK 34):
+
+```bash
+bash scripts/pack-win11-assets.sh
+cd android
+gradle wrapper --gradle-version 8.9 --distribution-type bin
+./gradlew :win11:assembleDebug
+# android/win11/build/outputs/apk/debug/win11-debug.apk
+```
