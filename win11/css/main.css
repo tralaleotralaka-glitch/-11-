@@ -2753,3 +2753,31 @@ input, textarea, select { user-select: text; }
 
 .photo-light__actions [data-photo-fav].is-on { color: var(--accent); }
 .photo-light__actions [data-photo-fav].is-on svg { fill: currentColor; }
+
+/* --------------------------------------------------------------------------
+   Native WebView shell
+   The APK opens the same concept with ?native=1. Keep the Fluent look but
+   drop the effects that are expensive on a software-rendered WebView:
+   giant animated blurs, grain blend and every backdrop-filter.
+   -------------------------------------------------------------------------- */
+
+:root[data-native="1"] .wall__bloom {
+  animation: none;
+  transform: none;
+}
+
+:root[data-native="1"] .wall__bloom::before,
+:root[data-native="1"] .wall__bloom::after {
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: .42;
+}
+
+:root[data-native="1"] .wall__grain {
+  display: none;
+}
+
+:root[data-native="1"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

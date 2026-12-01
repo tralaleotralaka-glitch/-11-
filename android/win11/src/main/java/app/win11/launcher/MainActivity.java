@@ -29,7 +29,7 @@ import androidx.webkit.WebViewClientCompat;
 public class MainActivity extends Activity {
 
     private static final String START_URL =
-            "https://appassets.androidplatform.net/assets/www/index.html";
+            "https://appassets.androidplatform.net/assets/www/index.html?native=1";
 
     private WebView webView;
 

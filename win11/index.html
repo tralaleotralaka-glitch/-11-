@@ -11,6 +11,14 @@
   <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <script>
+    // Native shell: skip the costly visual effects before the first paint.
+    try {
+      if (new URLSearchParams(location.search).has('native')) {
+        document.documentElement.dataset.native = '1';
+      }
+    } catch (error) { /* keep the web version */ }
+  </script>
   <link rel="preload" href="./assets/fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/manrope-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>

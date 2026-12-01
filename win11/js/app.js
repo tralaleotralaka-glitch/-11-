@@ -258,6 +258,8 @@ function startClock() {
 }
 
 function registerServiceWorker() {
+  // Assets already ship inside the APK; a SW only adds startup work on WebView.
+  if (document.documentElement.dataset.native === '1') return;
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   window.setTimeout(() => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

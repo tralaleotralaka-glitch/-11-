@@ -39,9 +39,7 @@ main() {
   if [ "${INTRO_ACTION:-tap}" = "enter" ]; then
     # Win11 focuses its intro CTA automatically; Enter is layout-independent.
     run adb shell input keyevent 66
-    sleep 3
-    # Fallback for builds where WebView did not take focus yet.
-    run adb shell input tap 540 1640
+    sleep 4
   else
     # The Aura onboarding CTA is around 70% of the 2340px-tall screen.
     run adb shell input tap 540 1640
