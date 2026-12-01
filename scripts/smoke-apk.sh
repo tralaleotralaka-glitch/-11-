@@ -33,6 +33,9 @@ main() {
     run adb uninstall "$PACKAGE"
   fi
   run adb install "$APK"
+  # A launcher should be the default home while it is being tested, otherwise
+  # the system launcher can steal focus back during a long emulator run.
+  run adb shell cmd package set-home-activity "$PACKAGE/.MainActivity"
   run adb shell am start -W -n "$PACKAGE/.MainActivity"
   sleep "${READY_WAIT:-18}"
 
@@ -57,6 +60,12 @@ main() {
   echo "screencap_home=$? size=$(wc -c < "$ROOT/screenshot.png" 2>/dev/null)"
 
   echo "pid: $(adb shell pidof "$PACKAGE")"
+  echo
+  echo "--- process exit info ---"
+  adb shell dumpsys activity exit-info "$PACKAGE" 2>&1 | head -60
+  echo
+  echo "--- crash buffer ---"
+  adb logcat -d -b crash -v time 2>&1 | tail -60
 
   if [ -n "${EXTRA_TAP:-}" ]; then
     IFS=, read -r extra_x extra_y <<< "$EXTRA_TAP"

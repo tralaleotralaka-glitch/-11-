@@ -223,7 +223,7 @@ jobs:
           retention-days: 30
 
       - name: Publish smoke evidence
-        if: always()
+        if: success()
         run: |
           mkdir -p docs
           for pair in "screenshot.png win11-apk-android13.png" \
