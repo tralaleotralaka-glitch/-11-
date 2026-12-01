@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   emulator:
@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 30
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -54,22 +57,40 @@ jobs:
             adb exec-out screencap -p > screenshot.png
             identify screenshot.png || true
 
-            echo "--- process ---"
-            adb shell pidof app.aura.launcher
+            {
+              echo "date: $(date -u +%FT%TZ)"
+              echo "pid: $(adb shell pidof app.aura.launcher)"
+              echo "focus: $(adb shell dumpsys window | grep mCurrentFocus | head -1)"
+              echo
+              echo "--- webview / runtime errors ---"
+              adb logcat -d -s chromium:E AndroidRuntime:E | tail -80
+            } | tee smoke-report.txt
 
-            echo "--- focused window ---"
-            adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -4
-
-            echo "--- webview log ---"
-            adb logcat -d -s chromium:E AndroidRuntime:E | tail -80
-
-            adb shell pidof app.aura.launcher > /dev/null
+            test -n "$(adb shell pidof app.aura.launcher)"
 
       - name: Upload screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Aura-emulator-screenshot
-          path: screenshot.png
+          path: |
+            screenshot.png
+            smoke-report.txt
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Publish smoke evidence
+        if: always()
+        run: |
+          mkdir -p docs
+          if [ -f screenshot.png ]; then cp screenshot.png docs/apk-android14.png; fi
+          if [ -f smoke-report.txt ]; then cp smoke-report.txt docs/apk-smoke.txt; fi
+          git config user.name "aura-apk-bot"
+          git config user.email "aura-apk-bot@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No new evidence"
+            exit 0
+          fi
+          git commit -m "Update APK smoke evidence [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
