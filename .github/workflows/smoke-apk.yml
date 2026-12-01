@@ -1,5 +1,6 @@
 name: Smoke test Aura APK
 # Emulator smoke test of the published APK (manual / on changes to this workflow).
+# Retry id: 2026-12-01-a
 
 on:
   push:
