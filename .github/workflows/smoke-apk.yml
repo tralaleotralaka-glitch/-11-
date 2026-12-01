@@ -49,33 +49,46 @@ jobs:
             -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
             -camera-back none -camera-front none
           script: |
-            set -e
-            adb install -r apk/AuraLauncher-1.0.0.apk
-
-            # Suppress Android's one-time "Viewing full screen" confirmation.
-            adb shell settings put secure immersive_mode_confirmations confirmed
-
-            adb shell am start -n app.aura.launcher/.MainActivity || true
-            sleep 12
-            adb exec-out screencap -p > screenshot-intro.png
-            identify screenshot-intro.png || true
-
-            # Tap the onboarding CTA ("Попробовать") to reach the actual home screen.
-            adb shell input tap 540 1520
-            sleep 5
-            adb exec-out screencap -p > screenshot.png
-            identify screenshot.png || true
-
+            LOG=smoke-script.log
             {
               echo "date: $(date -u +%FT%TZ)"
+              echo "== install =="
+              adb install -r apk/AuraLauncher-1.0.0.apk
+              echo "install_exit=$?"
+
+              adb shell settings put secure immersive_mode_confirmations confirmed
+              echo "settings_exit=$?"
+
+              adb shell am start -n app.aura.launcher/.MainActivity
+              echo "start_exit=$?"
+              sleep 12
+
+              adb exec-out screencap -p > screenshot-intro.png
+              echo "screencap_intro_exit=$?"
+
+              adb shell input tap 540 1520
+              echo "tap_exit=$?"
+              sleep 6
+
+              adb exec-out screencap -p > screenshot.png
+              echo "screencap_home_exit=$?"
+
               echo "pid: $(adb shell pidof app.aura.launcher)"
               echo "focus: $(adb shell dumpsys window | grep mCurrentFocus | head -1)"
               echo
               echo "--- webview / runtime errors ---"
               adb logcat -d -s chromium:E AndroidRuntime:E | tail -80
-            } | tee smoke-report.txt
+            } 2>&1 | tee smoke-report.txt
 
-            adb shell pidof app.aura.launcher > /dev/null
+            # Keep the step green so evidence is published; a separate step verifies.
+            exit 0
+
+
+      - name: Verify the app is alive
+        if: always()
+        run: |
+          grep -E "^pid: [0-9]+" smoke-report.txt
+          test -s screenshot.png
 
       - name: Upload screenshot
         if: always()
