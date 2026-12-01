@@ -2,7 +2,7 @@ import { APPS, APP_MAP, RECOMMENDED, PHOTOS } from './data.js';
 import { icon } from './icons.js';
 import { state, setSetting, update } from './store.js';
 import {
-  $, $$, closeLayer, escapeHtml, getLayer, openLayer, toast
+  $, $$, closeLayer, escapeHtml, getLayer, isMobile, openLayer, toast
 } from './ui.js';
 import { openWindow, minimizeAllWindows } from './windows.js';
 import { openFlow } from './search.js';
@@ -27,6 +27,9 @@ export function openStart() {
     className: 'layer--start',
     ariaLabel: 'Меню «Пуск»',
     html: startMarkup(),
+    // Typing in Start is a desktop gesture; on a phone the keyboard would
+    // cover the app list the moment the menu opens.
+    autofocus: isMobile() ? false : null,
     onMount: mountStart,
     onClose: () => dispatchLayer(null)
   });

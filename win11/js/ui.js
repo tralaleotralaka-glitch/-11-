@@ -165,9 +165,11 @@ export function openLayer({
   currentLayer = api;
   onMount?.(api);
 
-  const target = autofocus
-    ? layer.querySelector(autofocus)
-    : layer.querySelector('[data-autofocus]') || layer.querySelector('input, textarea, button');
+  const target = autofocus === false
+    ? null
+    : autofocus
+      ? layer.querySelector(autofocus)
+      : layer.querySelector('[data-autofocus]') || layer.querySelector('input, textarea, button');
   if (target) window.setTimeout(() => target.focus({ preventScroll: true }), 40);
 
   return api;
