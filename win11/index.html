@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-accent="blue" data-wall="bloom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Win11 Launcher — концепт домашнего экрана в духе Windows 11: Fluent-дизайн, окна, виджеты, Flow-поиск и полная персонализация.">
+  <title>Win11 Launcher — концепт</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./assets/fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__mark" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="splash__name">Win11 <span>Launcher</span></div>
+    <div class="splash__bar"><i></i></div>
+  </div>
+
+  <div class="desktop" id="desktop">
+    <div class="wallpaper" id="wallpaper" aria-hidden="true">
+      <div class="wall__bloom"></div>
+      <div class="wall__glow"></div>
+      <div class="wall__grain"></div>
+    </div>
+
+    <main class="desktop-area" id="desktopArea" aria-label="Рабочий стол">
+      <div class="desktop-icons" id="desktopIcons"></div>
+      <div class="desktop-brand" aria-hidden="true">
+        <span class="desktop-brand__mark"><i></i><i></i><i></i><i></i></span>
+        <span class="desktop-brand__text"><b>Win11 <span>Launcher</span></b><small>Fluent concept · 2026</small></span>
+      </div>
+      <div class="desktop-tip" aria-hidden="true">Правый клик — персонализация · <b>Win</b> — Пуск · <b>Ctrl K</b> — Flow</div>
+
+      <section class="mobile-home" id="mobileHome" aria-label="Домашний экран">
+        <header class="mobile-status">
+          <span data-mobile-date></span>
+          <span class="mobile-status__right">
+            <span class="mini-net" data-icon="wifi"></span>
+            <span data-mobile-battery>86%</span>
+          </span>
+        </header>
+        <div class="mobile-hero">
+          <div class="mobile-hero__top">
+            <div>
+              <div class="mobile-clock" data-mobile-clock>09:41</div>
+              <div class="mobile-date" data-mobile-longdate>вторник, 1 декабря</div>
+            </div>
+            <button class="mobile-weather" data-app="weather" type="button">
+              <span class="mobile-weather__icon" data-icon="snow"></span>
+              <b>−3°</b>
+              <span>снегопад</span>
+            </button>
+          </div>
+          <button class="mobile-flow" data-flow type="button">
+            <span class="flow-mark" data-icon="sparkles"></span>
+            <span><b>Flow</b> · найти или сказать, что сделать</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+        <div class="mobile-note glass">
+          <div class="mobile-note__icon" data-icon="calendar"></div>
+          <div>
+            <span>Дальше сегодня</span>
+            <b data-mobile-event>Планёрка команды · 10:00</b>
+          </div>
+          <button class="mobile-note__open" data-app="calendar" type="button">Открыть</button>
+        </div>
+        <div class="mobile-apps" id="mobileApps"></div>
+        <div class="mobile-foot">
+          <span>Win11 Launcher</span>
+          <span>концепт · без рекламы и трекеров</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="window-layer" id="windowLayer"></div>
+    <div class="snap-preview" id="snapPreview" aria-hidden="true"></div>
+
+    <nav class="taskbar" id="taskbar" aria-label="Панель задач"></nav>
+    <div class="layer-root" id="layerRoot"></div>
+    <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+    <div class="context-root" id="contextRoot"></div>
+    <div class="brightness-layer" id="brightnessLayer" aria-hidden="true"></div>
+    <div class="night-layer" id="nightLayer" aria-hidden="true"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Для Win11 Launcher нужен JavaScript. Включите его и обновите страницу.</div>
+  </noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

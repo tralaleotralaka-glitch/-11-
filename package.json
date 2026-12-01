@@ -9,7 +9,10 @@
     "start": "python3 -m http.server 5173 --bind 0.0.0.0",
     "check": "for f in js/*.js sw.js; do node --check \"$f\" || exit 1; done",
     "check:css": "node scripts/css-check.mjs",
-    "test": "node scripts/smoke.mjs"
+    "test": "node scripts/smoke.mjs",
+    "check:win11": "for f in win11/js/*.js win11/js/apps/*.js win11/sw.js; do node --check \"$f\" || exit 1; done",
+    "check:win11:css": "node scripts/css-check.mjs win11/css/main.css",
+    "test:win11": "node win11/scripts/smoke.mjs && node win11/scripts/smoke-mobile.mjs"
   },
   "devDependencies": {
     "css-tree": "^2.3.1",
