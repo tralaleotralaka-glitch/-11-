@@ -1,6 +1,6 @@
-date: 2026-12-01T06:28:47Z
+date: 2026-12-01T06:35:02Z
 pwd: /home/runner/work/-11-/-11-
-apk: -rw-r--r-- 1 runner runner 2.6M Dec  1 06:26 /home/runner/work/-11-/-11-/apk/AuraLauncher-1.0.0.apk
+apk: -rw-r--r-- 1 runner runner 2.6M Dec  1 06:33 /home/runner/work/-11-/-11-/apk/AuraLauncher-1.0.0.apk
 $ adb shell svc power stayon true
 exit=0
 $ adb shell settings put system screen_off_timeout 2147483647
@@ -22,46 +22,82 @@ Starting: Intent { cmp=app.aura.launcher/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: app.aura.launcher/.MainActivity
-TotalTime: 2280
-WaitTime: 2301
+TotalTime: 3217
+WaitTime: 3256
 Complete
 exit=0
-focus_before:   mCurrentFocus=Window{9e01a5 u0 app.aura.launcher/app.aura.launcher.MainActivity}   mFocusedApp=ActivityRecord{c4c5fbc u0 app.aura.launcher/.MainActivity} t9} 
-screencap_intro=0 size=868841
+focus_before:   mCurrentFocus=Window{86674c u0 app.aura.launcher/app.aura.launcher.MainActivity}   mFocusedApp=ActivityRecord{3ffcc1f u0 app.aura.launcher/.MainActivity} t9} 
+screencap_intro=0 size=868747
 $ adb shell input tap 540 1640
 exit=0
-focus_after:   mCurrentFocus=Window{9e01a5 u0 app.aura.launcher/app.aura.launcher.MainActivity}   mFocusedApp=ActivityRecord{c4c5fbc u0 app.aura.launcher/.MainActivity} t9} 
-screencap_home=0 size=1929198
-pid: 3589
+focus_after:   mCurrentFocus=Window{86674c u0 app.aura.launcher/app.aura.launcher.MainActivity}   mFocusedApp=ActivityRecord{3ffcc1f u0 app.aura.launcher/.MainActivity} t9} 
+screencap_home=0 size=1928770
+pid: 
 
 --- runtime / webview errors ---
 --------- beginning of system
-12-01 06:28:33.853   481   499 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
-12-01 06:28:33.919   481   481 I ActivityTaskManager: Loaded persisted task ids for user 0
-12-01 06:28:33.945   481   481 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
-12-01 06:28:33.946   481   481 I ActivityTaskManager: Config changes=8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
-12-01 06:28:39.583   481   481 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 ?fontWeightAdjustment}
-12-01 06:28:39.754   481   481 I ActivityTaskManager: Config changes=10000000 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
-12-01 06:28:40.470   481   481 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.setupwizard/.SetupWizardActivity (has extras)} from uid 0
-12-01 06:28:40.728   481   674 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} from uid 0
-12-01 06:28:41.333   481   497 I ActivityTaskManager: Config changes=20000400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h827dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
-12-01 06:28:41.404   481   496 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.24 fontWeightAdjustment=0}
-12-01 06:28:42.549   481   499 I ActivityTaskManager: Config changes=80000000 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.38 fontWeightAdjustment=0}
-12-01 06:28:43.153   481  1063 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.54 fontWeightAdjustment=0}
-12-01 06:28:43.220   481  1073 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.sdksetup/.DefaultActivity (has extras)} from uid 0
-12-01 06:28:43.251   481   499 I ActivityTaskManager: Loading recents for user 0 into memory.
-12-01 06:28:44.530   481   533 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
-12-01 06:28:44.750   481   551 I ActivityTaskManager: START u0 {act=com.google.android.apps.tips.action.COVERSHEET flg=0x14000000 pkg=com.google.android.apps.tips} from uid 10157
-12-01 06:28:45.020   481   502 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{d8ce0a3 u0 com.google.android.sdksetup/.DefaultActivity} t-1 f}}
+12-01 06:34:41.344   487   512 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
+12-01 06:34:41.504   487   487 I ActivityTaskManager: Loaded persisted task ids for user 0
+12-01 06:34:41.579   487   487 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night -touch qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
+12-01 06:34:41.582   487   487 I ActivityTaskManager: Config changes=8 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
+12-01 06:34:49.394   487   487 I ActivityTaskManager: Config changes=200 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 ?fontWeightAdjustment}
+12-01 06:34:49.622   487   487 I ActivityTaskManager: Config changes=10000000 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h851dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+12-01 06:34:50.504   487   487 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.setupwizard/.SetupWizardActivity (has extras)} from uid 0
+12-01 06:34:50.902   487   867 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} from uid 0
+12-01 06:34:51.864   487  1228 I ActivityTaskManager: Config changes=20000400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h827dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.10 fontWeightAdjustment=0}
+12-01 06:34:51.961   487   867 I ActivityTaskManager: Config changes=400 {1.0 ?mcc?mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.24 fontWeightAdjustment=0}
+12-01 06:34:52.995   487  1082 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.38 fontWeightAdjustment=0}
+12-01 06:34:54.490   487   512 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0}
+12-01 06:34:55.848   487  1082 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 06:34:55.848   487  1082 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.55 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
 --------- beginning of main
-12-01 06:28:45.969   481   499 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity: +1s396ms
-12-01 06:28:52.192   481   499 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.75 fontWeightAdjustment=0}
-12-01 06:28:52.458   481   499 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.75 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 06:28:52.535   481   502 I ActivityTaskManager: Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.122 fontWeightAdjustment=0}
-12-01 06:28:53.208   481   674 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.122 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 06:28:53.208   481   674 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.122 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-12-01 06:28:58.722   481  1948 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.aura.launcher/.MainActivity} from uid 2000
-12-01 06:29:00.174  3589  3670 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-01 06:29:00.177  3589  3658 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.aura.launcher/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-01 06:29:00.177  3589  3658 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-01 06:29:01.161   481   499 I ActivityTaskManager: Displayed app.aura.launcher/.MainActivity: +2s280ms
+12-01 06:34:56.187   487   512 I ActivityTaskManager: Displayed com.android.settings/.FallbackHome: +421ms
+12-01 06:34:56.383   487   512 I ActivityTaskManager: Loading recents for user 0 into memory.
+12-01 06:34:56.431   487   510 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.sdksetup/.DefaultActivity (has extras)} from uid 0
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: Failed to send top-resumed=false to ActivityRecord{f4bf9f8 u0 com.google.android.sdksetup/.DefaultActivity} t7 f}}
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: android.os.DeadObjectException
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleTransaction(IApplicationThread.java:1900)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:136)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:85)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.scheduleTopResumedActivityChanged(ActivityRecord.java:1455)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityTaskSupervisor.updateTopResumedActivityIfNeeded(ActivityTaskSupervisor.java:2123)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.setResumedActivity(TaskFragment.java:520)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.onActivityStateChanged(TaskFragment.java:809)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.setState(ActivityRecord.java:5648)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.startPausing(TaskFragment.java:1630)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3520)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityClientController.finishActivity(ActivityClientController.java:477)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.app.IActivityClientController$Stub.onTransact(IActivityClientController.java:724)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityClientController.onTransact(ActivityClientController.java:127)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-01 06:34:57.913   487  1711 W ActivityTaskManager: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: Exception thrown during pause
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: android.os.DeadObjectException
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleTransaction(IApplicationThread.java:1900)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:136)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:69)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.schedulePauseActivity(TaskFragment.java:1725)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.startPausing(TaskFragment.java:1664)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3520)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityClientController.finishActivity(ActivityClientController.java:477)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.app.IActivityClientController$Stub.onTransact(IActivityClientController.java:724)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at com.android.server.wm.ActivityClientController.onTransact(ActivityClientController.java:127)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-01 06:34:57.915   487  1711 W ActivityTaskManager: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-01 06:34:57.916   487  1711 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+12-01 06:34:58.183   487  1993 I ActivityTaskManager: START u0 {act=com.google.android.apps.tips.action.COVERSHEET flg=0x14000000 pkg=com.google.android.apps.tips} from uid 10157
+12-01 06:35:00.791   487   512 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity: +2s684ms
+12-01 06:35:02.540   487   512 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0}
+12-01 06:35:02.543   487   512 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 06:35:02.993   487   512 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.72 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 06:35:03.572   487   515 I ActivityTaskManager: Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h777dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 136 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.112 fontWeightAdjustment=0}
+12-01 06:35:03.573   487   515 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw393dp w393dp h803dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.112 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-01 06:35:15.976   487   834 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.aura.launcher/.MainActivity} from uid 2000
+12-01 06:35:19.198   487   512 I ActivityTaskManager: Displayed app.aura.launcher/.MainActivity: +3s217ms
+12-01 06:35:38.789   487   834 W ActivityTaskManager: Force removing ActivityRecord{3ffcc1f u0 app.aura.launcher/.MainActivity} t9}: app died, no saved state
