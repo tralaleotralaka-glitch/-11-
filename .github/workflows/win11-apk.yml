@@ -155,3 +155,88 @@ jobs:
           git commit -m "Build Win11 Launcher APK [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  smoke:
+    name: Smoke test the APK on Android 13
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the APK from this run
+        uses: actions/download-artifact@v4
+        with:
+          name: Win11Launcher-APK
+          path: apk
+
+      - name: Enable KVM
+        run: |
+          ls -lh apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Launch on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK_PATH: ${{ github.workspace }}/apk/Win11Launcher-1.0.0.apk
+          APP_PACKAGE: app.win11.launcher
+          INTRO_TAP: 540,1435
+          EXTRA_TAP: 75,2254
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+            -camera-back none -camera-front none
+          script: bash "$GITHUB_WORKSPACE/scripts/smoke-apk.sh"
+
+      - name: Verify the app is alive
+        if: always()
+        run: |
+          grep -E "^pid: [0-9]+" smoke-report.txt
+          test -s screenshot.png
+
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Win11-emulator-screenshot
+          path: |
+            screenshot.png
+            screenshot-intro.png
+            screenshot-extra.png
+            smoke-report.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish smoke evidence
+        if: always()
+        run: |
+          mkdir -p docs
+          for pair in "screenshot.png win11-apk-android13.png" \
+                      "screenshot-intro.png win11-apk-android13-intro.png" \
+                      "screenshot-extra.png win11-apk-android13-start.png"; do
+            set -- $pair
+            if [ -f "$1" ]; then cp "$1" "docs/$2"; fi
+          done
+          if [ -f smoke-report.txt ]; then cp smoke-report.txt docs/win11-apk-smoke.txt; fi
+          git config user.name "win11-apk-bot"
+          git config user.email "win11-apk-bot@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No new evidence"
+            exit 0
+          fi
+          git commit -m "Update Win11 APK smoke evidence [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

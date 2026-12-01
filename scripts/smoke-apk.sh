@@ -18,6 +18,7 @@ main() {
   echo "date: $(date -u +%FT%TZ)"
   echo "pwd: $(pwd)"
   echo "apk: $(ls -lh "$APK" 2>&1)"
+  echo "sha256: $(sha256sum "$APK" 2>&1)"
 
   # Keep the display awake, unlock it, and suppress Android's immersive hint.
   run adb shell svc power stayon true
@@ -27,19 +28,24 @@ main() {
   run adb shell wm dismiss-keyguard
   sleep 3
 
-  run adb install -r "$APK"
-  run adb shell am force-stop "$PACKAGE"
+  # install -r keeps the previous WebView service worker; always test a clean install.
+  if adb shell pm list packages | grep -qx "package:$PACKAGE"; then
+    run adb uninstall "$PACKAGE"
+  fi
+  run adb install "$APK"
   run adb shell am start -W -n "$PACKAGE/.MainActivity"
-  sleep 12
+  sleep 18
 
   echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
   adb exec-out screencap -p > "$ROOT/screenshot-intro.png"
   echo "screencap_intro=$? size=$(wc -c < "$ROOT/screenshot-intro.png" 2>/dev/null)"
 
-  if [ "${INTRO_ACTION:-tap}" = "enter" ]; then
+  if [ -n "${INTRO_TAP:-}" ]; then
+    IFS=, read -r intro_x intro_y <<< "$INTRO_TAP"
+    run adb shell input tap "$intro_x" "$intro_y"
+  elif [ "${INTRO_ACTION:-tap}" = "enter" ]; then
     # Win11 focuses its intro CTA automatically; Enter is layout-independent.
     run adb shell input keyevent 66
-    sleep 4
   else
     # The Aura onboarding CTA is around 70% of the 2340px-tall screen.
     run adb shell input tap 540 1640
@@ -51,6 +57,15 @@ main() {
   echo "screencap_home=$? size=$(wc -c < "$ROOT/screenshot.png" 2>/dev/null)"
 
   echo "pid: $(adb shell pidof "$PACKAGE")"
+
+  if [ -n "${EXTRA_TAP:-}" ]; then
+    IFS=, read -r extra_x extra_y <<< "$EXTRA_TAP"
+    run adb shell input tap "$extra_x" "$extra_y"
+    sleep 3
+    adb exec-out screencap -p > "$ROOT/screenshot-extra.png"
+    echo "screencap_extra=$? size=$(wc -c < "$ROOT/screenshot-extra.png" 2>/dev/null)"
+    echo "pid_extra: $(adb shell pidof "$PACKAGE")"
+  fi
   echo
   echo "--- runtime / webview errors ---"
   adb logcat -d -s AndroidRuntime:E chromium:E ActivityTaskManager:I | tail -100

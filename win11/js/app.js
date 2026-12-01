@@ -259,7 +259,18 @@ function startClock() {
 
 function registerServiceWorker() {
   // Assets already ship inside the APK; a SW only adds startup work on WebView.
-  if (document.documentElement.dataset.native === '1') return;
+  // Also clean up a worker left behind by an earlier build of the app.
+  if (document.documentElement.dataset.native === '1') {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations?.().then((workers) => {
+        workers.forEach((worker) => worker.unregister());
+      }).catch(() => {});
+    }
+    if ('caches' in window) {
+      caches.keys().then((keys) => keys.forEach((key) => caches.delete(key))).catch(() => {});
+    }
+    return;
+  }
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   window.setTimeout(() => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
