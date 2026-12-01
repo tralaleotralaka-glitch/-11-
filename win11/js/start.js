@@ -189,7 +189,8 @@ function buildActions() {
 function mountStart(api) {
   const input = $('[data-start-search]', api.panel);
   const body = $('[data-start-body]', api.panel);
-  input?.focus({ preventScroll: true });
+  // Keep the keyboard closed on phones so the app list stays visible.
+  if (!isMobile()) input?.focus({ preventScroll: true });
 
   api.panel.addEventListener('input', (event) => {
     if (event.target.matches('[data-start-search]')) {
