@@ -5,7 +5,8 @@ set +e
 
 ROOT="${GITHUB_WORKSPACE:-$(pwd)}"
 cd "$ROOT" || exit 0
-APK="$ROOT/apk/AuraLauncher-1.0.0.apk"
+APK="${APK_PATH:-$ROOT/apk/AuraLauncher-1.0.0.apk}"
+PACKAGE="${APP_PACKAGE:-app.aura.launcher}"
 
 run() {
   echo "\$ $*"
@@ -27,23 +28,31 @@ main() {
   sleep 3
 
   run adb install -r "$APK"
-  run adb shell am force-stop app.aura.launcher
-  run adb shell am start -W -n app.aura.launcher/.MainActivity
+  run adb shell am force-stop "$PACKAGE"
+  run adb shell am start -W -n "$PACKAGE/.MainActivity"
   sleep 12
 
   echo "focus_before: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
   adb exec-out screencap -p > "$ROOT/screenshot-intro.png"
   echo "screencap_intro=$? size=$(wc -c < "$ROOT/screenshot-intro.png" 2>/dev/null)"
 
-  # The onboarding CTA is around 70% of the 2340px-tall screen.
-  run adb shell input tap 540 1640
+  if [ "${INTRO_ACTION:-tap}" = "enter" ]; then
+    # Win11 focuses its intro CTA automatically; Enter is layout-independent.
+    run adb shell input keyevent 66
+    sleep 3
+    # Fallback for builds where WebView did not take focus yet.
+    run adb shell input tap 540 1640
+  else
+    # The Aura onboarding CTA is around 70% of the 2340px-tall screen.
+    run adb shell input tap 540 1640
+  fi
   sleep 5
 
   echo "focus_after: $(adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tr '\n' ' ')"
   adb exec-out screencap -p > "$ROOT/screenshot.png"
   echo "screencap_home=$? size=$(wc -c < "$ROOT/screenshot.png" 2>/dev/null)"
 
-  echo "pid: $(adb shell pidof app.aura.launcher)"
+  echo "pid: $(adb shell pidof "$PACKAGE")"
   echo
   echo "--- runtime / webview errors ---"
   adb logcat -d -s AndroidRuntime:E chromium:E ActivityTaskManager:I | tail -100
