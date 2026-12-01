@@ -1,4 +1,5 @@
 name: Smoke test Aura APK
+# Emulator smoke test of the published APK (manual / on changes to this workflow).
 
 on:
   push:
